@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Kids — Curhat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+
+/* === NUNI motion === */
+@keyframes nFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nBounce{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.06,0.94)}78%{transform:translateY(-22px) scale(0.97,1.04)}88%{transform:translateY(0) scale(1.04,0.96)}}
+@keyframes nPop{0%{opacity:0;transform:translateY(14px) scale(0.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes nGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(217,45,32,0))}50%{filter:drop-shadow(0 0 8px rgba(217,45,32,0.75))}}
+@keyframes nGlowG{0%,100%{filter:drop-shadow(0 0 0 rgba(46,158,91,0))}50%{filter:drop-shadow(0 0 8px rgba(46,158,91,0.7))}}
+@keyframes nGlowY{0%,100%{filter:drop-shadow(0 0 0 rgba(232,164,0,0))}50%{filter:drop-shadow(0 0 8px rgba(232,164,0,0.8))}}
+@keyframes nWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes nTwinkle{0%,100%{opacity:0.25}50%{opacity:1}}
+@keyframes nHeart{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes nSpin{to{transform:rotate(360deg)}}
+@keyframes nShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes nRing{0%{box-shadow:0 0 0 0 rgba(255,176,32,0.6)}100%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+@keyframes nDot{0%{box-shadow:0 0 0 0 rgba(217,45,32,0.6)}100%{box-shadow:0 0 0 8px rgba(217,45,32,0)}}
+@keyframes nBadge{0%{opacity:0;transform:scale(0.3) rotate(-180deg)}70%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes nConfetti{0%{transform:translateY(0);opacity:1}100%{transform:translateY(1250px);opacity:0.2}}
+.nx{}
+header img{}div[style*="22px 22px 22px 6px"]{animation: nPop 0.45s ease-out both}div[style*="22px 22px 22px 6px"]:nth-child(1){animation-delay:0.20s}div[style*="22px 22px 22px 6px"]:nth-child(2){animation-delay:0.65s}div[style*="22px 22px 22px 6px"]:nth-child(3){animation-delay:1.10s}div[style*="22px 22px 22px 6px"]:nth-child(4){animation-delay:1.55s}div[style*="22px 22px 22px 6px"]:nth-child(5){animation-delay:2.00s}div[style*="22px 22px 22px 6px"]:nth-child(6){animation-delay:2.45s}div[style*="22px 22px 22px 6px"]:nth-child(7){animation-delay:2.90s}div[style*="22px 22px 22px 6px"]:nth-child(8){animation-delay:3.35s}div[style*="22px 22px 6px 22px"]{animation: nPop 0.45s ease-out both}div[style*="22px 22px 6px 22px"]:nth-child(1){animation-delay:0.40s}div[style*="22px 22px 6px 22px"]:nth-child(2){animation-delay:0.85s}div[style*="22px 22px 6px 22px"]:nth-child(3){animation-delay:1.30s}div[style*="22px 22px 6px 22px"]:nth-child(4){animation-delay:1.75s}div[style*="22px 22px 6px 22px"]:nth-child(5){animation-delay:2.20s}div[style*="22px 22px 6px 22px"]:nth-child(6){animation-delay:2.65s}div[style*="22px 22px 6px 22px"]:nth-child(7){animation-delay:3.10s}div[style*="22px 22px 6px 22px"]:nth-child(8){animation-delay:3.55s}a[aria-label^="Ask for Help"]{}
+@media (prefers-reduced-motion: reduce){*,*::after{animation:none !important}}
+/* === end motion === */
+</style>
+<style>/* Foxy gestures */@keyframes fxWave{0%{background-position-x:0%}30%{background-position-x:100%}30.01%,100%{background-position-x:0%}}@keyframes fxCheer{0%{background-position-x:0%}24%{background-position-x:100%}24.01%,100%{background-position-x:0%}}@media (prefers-reduced-motion: reduce){[data-gesture]{animation:none!important}}</style></helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F0FF; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <header style="background: #FFFFFF; padding: 20px 14px 12px 14px; display: flex; align-items: center; gap: 10px; border-radius: 0 0 28px 28px; flex-shrink: 0; box-shadow: 0 6px 20px rgba(42, 27, 94, 0.06)">
+    <a href="App10b-BerandaOwly.dc.html" aria-label="Kembali ke beranda" style="width: 46px; height: 46px; border-radius: 23px; background: #F1ECFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B34C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a>
+    <span role="img" aria-label="Nuni Foxy" data-gesture="1" style="width: 65px; height: 55px; display: block; background: url(/assets/eb7c14151dbad13f96d45fd9334ed434.webp) 0% 0% / 1400% 100% no-repeat; animation: fxWave 5s steps(13, end) 0.4s infinite"></span>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600">NUNI Buddy</span>
+      <span style="font-size: 12px; font-weight: 500; color: #1F7A45">Foxy lagi dengerin kamu</span>
+    </div>
+    <a href="App11b-CurhatSelesai.dc.html" style="background: #6A44E0; color: #FFFFFF; border-radius: 999px; padding: 0 14px; min-height: 40px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; flex-shrink: 0; box-shadow: 0 3px 0 #4527A8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Selesai</a>
+  </header>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 10px 16px; overflow: hidden">
+    <div style="align-self: center; display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 500; color: #5E5480">Hari ini, 16.20</span><span style="background: #DFF5EA; border-radius: 999px; padding: 4px 10px 4px 6px; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #145C33"><svg width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="Lampu hijau" style="flex-shrink: 0"><circle cx="12" cy="12" r="10.5" fill="#2E9E5B"></circle><path d="m7.5 12.5 3 3 6-6.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>Rahasia</span></div>
+    <div style="background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 270px; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.06)">Hai Aya! Tadi main apa? Seru nggak?</div>
+    <div style="align-self: flex-end; background: #6A44E0; color: #FFFFFF; border-radius: 22px 22px 6px 22px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 260px">Main Roblox. Ada kakak yang baik, mau kasih 800 robux.</div>
+    <div style="background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 270px; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.06)">Wah, banyak ya! Terus dia bilang apa lagi?</div>
+    <sc-if value="{{step0}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; margin-top: auto">
+        <span style="font-size: 12px; font-weight: 500; color: #5E5480">Pilih jawaban cepat atau ketik sendiri</span>
+        <button onClick="{{say}}" style="border: 2px solid #6A44E0; background: #FFFFFF; color: #5B34C9; border-radius: 999px; padding: 0 16px; min-height: 44px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Dia minta nomor WA aku, jangan bilang Bunda</button>
+        <button style="border: 2px solid #E4DEF5; background: #FFFFFF; color: #5E5480; border-radius: 999px; padding: 0 16px; min-height: 44px; font-family: inherit; font-size: 14px; font-weight: 600">Nggak ada apa-apa kok</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{step1}}" hint-placeholder-val="{{ false }}">
+      <div style="align-self: flex-end; background: #6A44E0; color: #FFFFFF; border-radius: 22px 22px 6px 22px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 260px">Dia minta nomor WA aku, jangan bilang Bunda.</div>
+      <div style="background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 11px 14px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 270px; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.06)">Makasih sudah cerita, kamu berani! Hadiah dari orang asing lalu disuruh rahasia itu tanda yang perlu dicek. Yuk kita lihat pesannya bareng.</div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <a href="App12-GameSafety.dc.html" style="background: #FFD84D; border-radius: 999px; padding: 0 16px; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600; box-shadow: 0 4px 0 #C99A00">Cek pesannya</a>
+        <a href="App15-Bantuan.dc.html" style="background: #FFFFFF; border: 2px solid #6A44E0; color: #5B34C9; border-radius: 999px; padding: 0 16px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; font-size: 14px; font-weight: 600">Bilang Bunda</a>
+        <a href="App11b-CurhatSelesai.dc.html" style="background: #F1ECFF; color: #5B34C9; border-radius: 999px; padding: 0 16px; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600">Selesai dulu</a>
+      </div>
+      <div style="align-self: center; background: #FFF1CC; border-radius: 14px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; margin-top: 4px"><svg width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Lampu kuning" style="flex-shrink: 0"><path d="M12 2.5 22.5 20.5H1.5z" fill="#F2B233"></path><path d="M12 9v5" stroke="#2A1B5E" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="17" r="1.3" fill="#2A1B5E"></circle></svg><span style="font-size: 12px; font-weight: 500; color: #6B4400; line-height: 1.35">Lampu kuning: Bunda hanya tahu temanya, bukan isi ceritamu.</span></div>
+    </sc-if>
+  </div>
+  <div style="background: #FFFFFF; padding: 10px 12px 22px 12px; display: flex; gap: 8px; align-items: center; border-radius: 26px 26px 0 0; flex-shrink: 0">
+    <a href="App15-Bantuan.dc.html" aria-label="Ask for Help, minta bantuan" style="width: 54px; height: 54px; border-radius: 27px; background: #E83E72; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 0 #A81F4D">
+      <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S2 15 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 13-10 13z" fill="#FFFFFF"></path></svg></a>
+    <label for="tulis" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tulis ceritamu</label>
+    <input id="tulis" type="text" placeholder="Tulis ceritamu…" style="flex-grow: 1; min-width: 0; height: 50px; border-radius: 25px; border: 2px solid #E4DEF5; background: #FBF9FF; padding: 0 16px; font-family: inherit; font-size: 15px; font-weight: 400; color: #2A1B5E">
+    <button aria-label="Bicara pakai suara" style="width: 54px; height: 54px; border-radius: 27px; border: none; background: #6A44E0; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 0 #4527A8">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0 }; }
+renderVals() { const s = this.state.step; return { step0: s === 0, step1: s === 1, say: () => this.setState({ step: 1 }) }; }
+}
+</script>
+</body>
+</html>

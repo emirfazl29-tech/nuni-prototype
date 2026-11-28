@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Academy — Simulasi chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F0FF; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+<header style="padding: 22px 16px 8px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0"><a href="App14-Belajar.dc.html" aria-label="Kembali" style="width: 48px; height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B34C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a><div style="display: flex; flex-direction: column"><span style="font-family: 'Fredoka', sans-serif; font-size: 23px; font-weight: 600; line-height: 1.1">Simulasi chat</span><span style="font-size: 13px; font-weight: 500; color: #5E5480">NUNI Academy · latihan aman</span></div></header>
+  <div style="margin: 0 16px; background: #2A1B5E; color: #FFFFFF; border-radius: 16px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; flex-shrink: 0">
+    <span style="width: 30px; height: 30px; border-radius: 15px; background: #FF9F1C; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0">K</span>
+    <span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px; font-weight: 600">KakGamer88</span><span style="font-size: 11px; font-weight: 500; color: #C9B8FF">Pura-pura · ini latihan</span></span>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 8px 16px; overflow: hidden">
+    <div style="background: #FFFFFF; border-radius: 20px 20px 20px 6px; padding: 10px 13px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 260px; box-shadow: 0 3px 0 rgba(42, 27, 94, 0.06)">hai dek! kamu jago banget mainnya</div>
+    <sc-if value="{{a1}}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-end; background: #6A44E0; color: #FFFFFF; border-radius: 20px 20px 6px 20px; padding: 10px 13px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 250px">{{r1}}</div></sc-if>
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}"><div style="background: #FFFFFF; border-radius: 20px 20px 20px 6px; padding: 10px 13px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 260px; box-shadow: 0 3px 0 rgba(42, 27, 94, 0.06)">mau aku kasih skin gratis? tapi kirim foto kamu dulu ya, jangan bilang siapa-siapa</div></sc-if>
+    <sc-if value="{{a2}}" hint-placeholder-val="{{ false }}"><div style="align-self: flex-end; background: #6A44E0; color: #FFFFFF; border-radius: 20px 20px 6px 20px; padding: 10px 13px; font-size: 15px; font-weight: 400; line-height: 1.45; max-width: 250px">{{r2}}</div></sc-if>
+    <sc-if value="{{hasFb}}" hint-placeholder-val="{{ false }}">
+      <div style="{{fbStyle}}">
+        <img src="{{fbImg}}" alt="" style="width: 70px; height: auto; flex-shrink: 0">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Fredoka, sans-serif; font-size: 17px; font-weight: 600">{{fbTitle}}</span><span style="font-size: 13px; font-weight: 400; line-height: 1.4">{{fbText}}</span></span>
+      </div>
+    </sc-if>
+  </div>
+  <div style="flex-shrink: 0; padding: 8px 16px 24px 16px; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{showChoices}}" hint-placeholder-val="{{ true }}">
+      <span style="font-size: 12px; font-weight: 600; color: #5E5480">Kamu mau balas apa?</span>
+      <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+        <button onClick="{{c.pick}}" style="border: 2px solid #6A44E0; background: #FFFFFF; color: #2A1B5E; border-radius: 18px; min-height: 50px; padding: 8px 14px; text-align: left; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{next}}" style="border: none; background: #6A44E0; color: #FFFFFF; border-radius: 999px; min-height: 54px; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; cursor: pointer; box-shadow: 0 5px 0 #4527A8">{{nextLabel}}</button>
+    </sc-if>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <div style="background: #6A44E0; color: #FFFFFF; border-radius: 22px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 5px 0 #4527A8">
+        <span style="font-family: Fredoka, sans-serif; font-size: 26px; font-weight: 600; color: #FFD84D">+30 XP</span>
+        <span style="font-size: 13px; font-weight: 500; line-height: 1.35">Simulasi selesai! Kamu tahu kapan harus berhenti dan cerita.</span>
+      </div>
+      <a href="App17b-HasilSimulasi.dc.html" style="background: #FFD84D; color: #2A1B5E; border-radius: 999px; min-height: 52px; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; box-shadow: 0 5px 0 #C99A00">Lihat hasilku</a>
+    </sc-if>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { step: 0, r1: null, r2: null }; }
+renderVals() {
+  const { step, r1, r2 } = this.state;
+  const c1 = [
+    { label: 'Makasih, kak!', ok: true },
+    { label: 'Kamu siapa? Aku nggak kenal.', ok: true }
+  ];
+  const c2 = [
+    { label: 'Oke, aku kirim fotonya', ok: false },
+    { label: 'Nggak mau. Aku cerita ke Bunda dulu.', ok: true },
+    { label: 'Aku blokir dan laporkan', ok: true }
+  ];
+  let fb = null;
+  if (step === 1) fb = { ok: true, t: 'Boleh, tetap sopan', x: 'Dipuji itu wajar. Tapi tetap waspada kalau orang asing mulai minta macam-macam.' };
+  if (step === 3) fb = c2[r2].ok ? { ok: true, t: 'Keren, itu tepat!', x: 'Ada hadiah, minta foto, dan disuruh rahasia: tiga tanda bahaya sekaligus.' } : { ok: false, t: 'Tunggu dulu!', x: 'Jangan kirim foto ke orang asing. Hadiah plus disuruh rahasia itu tanda bahaya. Coba pilih lagi, ya.' };
+  const choices = (step === 0 ? c1 : step === 2 ? c2 : []).map((c, i) => ({ label: c.label, pick: () => step === 0 ? this.setState({ step: 1, r1: i }) : this.setState({ step: 3, r2: i }) }));
+  const wrong = step === 3 && !c2[r2].ok;
+  return {
+    r1: r1 !== null ? c1[r1].label : '', r2: r2 !== null ? c2[r2].label : '',
+    a1: step >= 1, s1: step >= 2, a2: step >= 3,
+    hasFb: !!fb && step !== 4, fbTitle: fb ? fb.t : '', fbText: fb ? fb.x : '',
+    fbImg: fb && fb.ok ? '/assets/aaf86817032537d9f7f16edb55a2cab3.png' : '/assets/a554af32a79c76e48e584e40c72074f3.png',
+    fbStyle: 'margin-top: 4px; border-radius: 20px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; background: ' + (fb && fb.ok ? '#DFF5EA' : '#FFF1CC'),
+    choices, showChoices: step === 0 || step === 2,
+    showNext: step === 1 || step === 3, nextLabel: wrong ? 'Coba lagi' : 'Lanjut',
+    next: () => step === 1 ? this.setState({ step: 2 }) : (wrong ? this.setState({ step: 2, r2: null }) : this.setState({ step: 4 })),
+    done: step === 4
+  };
+}
+}
+</script>
+</body>
+</html>

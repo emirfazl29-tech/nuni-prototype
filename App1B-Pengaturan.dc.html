@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Kids — Pengaturan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+</style>
+<style>/* Foxy gestures */@keyframes fxWave{0%{background-position-x:0%}30%{background-position-x:100%}30.01%,100%{background-position-x:0%}}@keyframes fxCheer{0%{background-position-x:0%}24%{background-position-x:100%}24.01%,100%{background-position-x:0%}}@media (prefers-reduced-motion: reduce){[data-gesture]{animation:none!important}}</style></helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF8EC; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+<header style="padding: 22px 16px 8px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0"><a href="App16-Perjalananku.dc.html" aria-label="Kembali" style="width: 48px; height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B34C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a><div style="display: flex; flex-direction: column"><span style="font-family: 'Fredoka', sans-serif; font-size: 23px; font-weight: 600; line-height: 1.1">Pengaturan</span><span style="font-size: 13px; font-weight: 500; color: #5E5480">Akun Aya</span></div></header>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 22px 16px">
+    <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 8px 20px rgba(42, 27, 94, 0.08); padding: 14px; display: flex; align-items: center; gap: 12px">
+      <span role="img" aria-label="Nuni Foxy" data-gesture="1" style="width: 78px; height: 66px; display: block; background: url(/assets/848e486f015d0bbcd4882e174092e4ac.webp) 0% 0% / 1400% 100% no-repeat; animation: fxWave 5s steps(13, end) 0.4s infinite"></span>
+      <span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 12px; font-weight: 500; color: #5E5480">Teman NUNI-ku</span><span style="font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600">Nuni Foxy</span><span style="font-size: 12px; font-weight: 500; color: #5E5480">Foxy adalah teman AI, bukan manusia</span></span>
+      <a href="App05-PilihTeman.dc.html" style="background: #F1ECFF; color: #5B34C9; border-radius: 999px; padding: 0 14px; min-height: 40px; display: flex; align-items: center; font-size: 13px; font-weight: 600">Ganti</a>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 8px 20px rgba(42, 27, 94, 0.08); padding: 6px 14px; display: flex; flex-direction: column">
+      <sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F1ECFF">
+          <span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 15px; font-weight: 600">{{t.t}}</span><span style="font-size: 12px; font-weight: 400; color: #5E5480">{{t.d}}</span></span>
+          <button role="switch" aria-checked="{{t.aria}}" aria-label="{{t.t}}" onClick="{{t.flip}}" style="{{t.track}}"><span style="{{t.knob}}"></span></button>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 8px 20px rgba(42, 27, 94, 0.08); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 15px; font-weight: 600">Ukuran tulisan</span>
+      <div role="radiogroup" aria-label="Ukuran tulisan" style="background: #F1ECFF; border-radius: 999px; padding: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button role="radio" aria-checked="{{z.sel}}" onClick="{{z.pick}}" style="{{z.style}}">{{z.label}}</button></sc-for>
+      </div>
+      <span style="{{preview}}">Hai Aya! Mau cerita apa hari ini?</span>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 8px 20px rgba(42, 27, 94, 0.08); padding: 12px 14px; display: flex; gap: 10px; align-items: center"><svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="Lampu hijau" style="flex-shrink: 0"><circle cx="12" cy="12" r="10.5" fill="#2E9E5B"></circle><path d="m7.5 12.5 3 3 6-6.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="Lampu kuning" style="flex-shrink: 0"><path d="M12 2.5 22.5 20.5H1.5z" fill="#F2B233"></path><path d="M12 9v5" stroke="#2A1B5E" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="17" r="1.3" fill="#2A1B5E"></circle></svg><svg width="26" height="26" viewBox="0 0 24 24" role="img" aria-label="Lampu merah" style="flex-shrink: 0"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#D92D20"></path><path d="M12 7v6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="12" cy="16.8" r="1.5" fill="#FFFFFF"></circle></svg>
+      <a href="App06-TigaLampu.dc.html" style="flex-grow: 1; font-size: 14px; font-weight: 600; color: #5B34C9">Lihat lagi janji Tiga Lampu</a>
+    </div>
+    <span style="margin-top: auto; font-size: 12px; font-weight: 400; color: #5E5480; text-align: center; line-height: 1.4">Waktu istirahat diatur bersama Bunda: setiap 30 menit.</span>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { voice: true, read: false, rem: true, size: 'm' }; }
+renderVals() {
+  const st = this.state;
+  const mk = (key, t, d) => ({ t, d, aria: st[key] ? 'true' : 'false', flip: () => this.setState({ [key]: !st[key] }),
+    track: 'width: 54px; height: 32px; border-radius: 16px; border: none; padding: 0; position: relative; cursor: pointer; flex-shrink: 0; background: ' + (st[key] ? '#2E9E5B' : '#C9C2DD'),
+    knob: 'position: absolute; top: 4px; left: ' + (st[key] ? '26px' : '4px') + '; width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF' });
+  const toggles = [mk('voice', 'Suara Foxy', 'Foxy membacakan pesannya'), mk('read', 'Bicara pakai suara', 'Ketik dengan suaramu'), mk('rem', 'Pengingat istirahat', 'Muncul tiap 30 menit')];
+  const sizes = [['s', 'Kecil'], ['m', 'Sedang'], ['l', 'Besar']].map(([id, label]) => ({ label, sel: st.size === id ? 'true' : 'false', pick: () => this.setState({ size: id }),
+    style: 'border: none; border-radius: 999px; min-height: 40px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: ' + (st.size === id ? '#6A44E0' : 'transparent') + '; color: ' + (st.size === id ? '#FFFFFF' : '#5B34C9') }));
+  const fs = { s: 14, m: 16, l: 20 }[st.size];
+  return { toggles, sizes, preview: 'background: #F4F0FF; border-radius: 16px 16px 16px 6px; padding: 10px 12px; font-weight: 400; line-height: 1.4; font-size: ' + fs + 'px' };
+}
+}
+</script>
+</body>
+</html>

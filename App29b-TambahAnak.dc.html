@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Parents — Tambah anak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+@keyframes hfPop{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F5FC; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+<header style="padding: 22px 16px 8px 16px; display: flex; align-items: center; gap: 12px; flex-shrink: 0"><a href="App29-OrtuAkun.dc.html" aria-label="Kembali" style="width: 48px; height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 0 rgba(42, 27, 94, 0.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B34C9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a><div style="display: flex; flex-direction: column"><span style="font-family: 'Fredoka', sans-serif; font-size: 23px; font-weight: 600; line-height: 1.1">Tambah anak</span><span style="font-size: 13px; font-weight: 500; color: #5E5480">Langkah 1 dari 2</span></div></header><div style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px; padding: 4px 16px 22px 16px; min-height: 0">
+  <div style="padding: 0; flex-shrink: 0"><div style="display: flex; gap: 6px"><span style="flex: 1; height: 8px; border-radius: 4px; background: #6A44E0"></span><span style="flex: 1; height: 8px; border-radius: 4px; background: #E4DEF5"></span></div></div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 6px 18px rgba(42, 27, 94, 0.07); padding: 14px; display: flex; align-items: center; gap: 12px">
+    <span style="{{ava}}">{{ini}}</span>
+    <span style="display: flex; flex-direction: column"><span style="font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600">{{name}}</span><span style="font-size: 13px; font-weight: 500; color: #5E5480">{{age}} tahun · {{kelas}}</span></span>
+    <span style="margin-left: auto"><span style="background: #EDE6FF; color: #5B34C9; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 500; white-space: nowrap">Pratinjau</span></span>
+  </div>
+  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 500">Nama panggilan</span><span style="background: #FFFFFF; border-radius: 16px; min-height: 52px; padding: 0 14px; display: flex; align-items: center; gap: 10px; box-shadow: inset 0 0 0 2px #E4DEF5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C82B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span style="flex-grow: 1; font-size: 15px; font-weight: 500; color: #2A1B5E">Bima</span></span><span style="font-size: 12px; font-weight: 500; color: #5E5480">Nama panggilan saja, tanpa nama lengkap.</span></label>
+  <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 500">Usia</span>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ages}}" as="a" hint-placeholder-count="6"><button onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="{{a.style}}">{{a.t}}</button></sc-for></div></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 500">Warna profil</span>
+    <div style="display: flex; gap: 10px"><sc-for list="{{cols}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-label="{{c.label}}" aria-pressed="{{c.on}}" style="{{c.style}}"></button></sc-for></div></div><div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px"><a href="App29c-KodeAnakBaru.dc.html" style="background: #6A44E0; color: #FFFFFF; border-radius: 999px; min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Fredoka', sans-serif; font-size: 19px; font-weight: 600; box-shadow: 0 6px 0 #4527A8; flex-shrink: 0; ">Lanjut: hubungkan HP anak</a></div></div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { age: 7, col: 3 }; }
+renderVals() {
+  const { age, col } = this.state; const C = [["Kuning", "#FFD84D"], ["Ungu", "#C9B8FF"], ["Hijau", "#86E6B6"], ["Biru", "#8BD9FF"], ["Pink", "#FF9FB2"]];
+  return { age, name: 'Bima', ini: 'B', kelas: 'Kelas ' + (age - 5) + ' SD',
+    ava: 'width: 56px; height: 56px; border-radius: 28px; background: ' + C[col][1] + '; border: 3px solid #6A44E0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 24px; font-weight: 600; flex-shrink: 0',
+    ages: [7, 8, 9, 10, 11, 12].map((a) => ({ t: String(a), on: a === age ? 'true' : 'false', pick: () => this.setState({ age: a }), style: 'border: none; border-radius: 14px; min-height: 46px; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600; cursor: pointer; ' + (a === age ? 'background: #6A44E0; color: #FFFFFF; box-shadow: 0 4px 0 #4527A8' : 'background: #FFFFFF; color: #2A1B5E; box-shadow: inset 0 0 0 2px #E4DEF5') })),
+    cols: C.map(([label, hex], i) => ({ label: 'Warna ' + label, on: i === col ? 'true' : 'false', pick: () => this.setState({ col: i }), style: 'width: 44px; height: 44px; border-radius: 22px; border: none; cursor: pointer; background: ' + hex + '; box-shadow: ' + (i === col ? '0 0 0 3px #FFFFFF, 0 0 0 6px #6A44E0' : 'inset 0 0 0 2px rgba(42, 27, 94, 0.08)') }))
+  };
+}
+}
+</script>
+</body>
+</html>

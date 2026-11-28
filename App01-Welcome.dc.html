@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI — Selamat datang</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+
+/* === NUNI motion === */
+@keyframes nFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nBounce{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.06,0.94)}78%{transform:translateY(-22px) scale(0.97,1.04)}88%{transform:translateY(0) scale(1.04,0.96)}}
+@keyframes nPop{0%{opacity:0;transform:translateY(14px) scale(0.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes nGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(217,45,32,0))}50%{filter:drop-shadow(0 0 8px rgba(217,45,32,0.75))}}
+@keyframes nGlowG{0%,100%{filter:drop-shadow(0 0 0 rgba(46,158,91,0))}50%{filter:drop-shadow(0 0 8px rgba(46,158,91,0.7))}}
+@keyframes nGlowY{0%,100%{filter:drop-shadow(0 0 0 rgba(232,164,0,0))}50%{filter:drop-shadow(0 0 8px rgba(232,164,0,0.8))}}
+@keyframes nWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes nTwinkle{0%,100%{opacity:0.25}50%{opacity:1}}
+@keyframes nHeart{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes nSpin{to{transform:rotate(360deg)}}
+@keyframes nShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes nRing{0%{box-shadow:0 0 0 0 rgba(255,176,32,0.6)}100%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+@keyframes nDot{0%{box-shadow:0 0 0 0 rgba(217,45,32,0.6)}100%{box-shadow:0 0 0 8px rgba(217,45,32,0)}}
+@keyframes nBadge{0%{opacity:0;transform:scale(0.3) rotate(-180deg)}70%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes nConfetti{0%{transform:translateY(0);opacity:1}100%{transform:translateY(1250px);opacity:0.2}}
+.nx{}
+img[alt*="Foxy"]{transform-origin:50% 100%}svg path[fill="#FFD84D"]{}svg path[fill="#FFD84D"]:nth-of-type(2){animation-delay:1.1s}svg g[fill="#FFFFFF"]{}a[style*="border-radius: 999px; min-height: 58px"]{}
+@media (prefers-reduced-motion: reduce){*,*::after{animation:none !important}}
+/* === end motion === */
+</style>
+<style>/* Foxy gestures */@keyframes fxWave{0%{background-position-x:0%}30%{background-position-x:100%}30.01%,100%{background-position-x:0%}}@keyframes fxCheer{0%{background-position-x:0%}24%{background-position-x:100%}24.01%,100%{background-position-x:0%}}@media (prefers-reduced-motion: reduce){[data-gesture]{animation:none!important}}</style></helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF8EC; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <svg width="390" height="420" viewBox="0 0 390 420" aria-hidden="true" style="position: absolute; top: 0; left: 0">
+    <path d="M0 0H390V350C350 380 310 340 266 362C220 386 190 410 140 386C96 366 60 396 0 380Z" fill="#6A44E0"></path>
+    <path d="M0 0H390V318C352 340 316 306 278 326C236 346 200 366 156 344C112 324 72 352 0 340Z" fill="#7652EA"></path>
+    <g fill="#FFFFFF" opacity="0.9"><circle cx="40" cy="90" r="1.8"></circle><circle cx="330" cy="70" r="1.6"></circle><circle cx="300" cy="200" r="1.4"></circle><circle cx="70" cy="240" r="1.4"></circle></g>
+    <path d="M64 160l3 6.2 6.8.8-5 4.7 1.3 6.7-6.1-3.3-6 3.3 1.2-6.7-5-4.7 6.8-.8z" fill="#FFD84D"></path>
+    <path d="M330 130l2.2 4.6 5 .6-3.6 3.4.9 5-4.5-2.5-4.5 2.5.9-5-3.6-3.4 5-.6z" fill="#FFD84D"></path>
+  </svg>
+  <div style="position: relative; padding: 56px 24px 0 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px">
+    <span style="font-family: 'Fredoka', sans-serif; font-size: 64px; font-weight: 600; color: #FFFFFF; line-height: 1; letter-spacing: 0.02em">NUNI</span>
+    <span style="font-size: 16px; font-weight: 500; color: #E6DCFF">Teman digital yang aman untuk anak</span>
+  </div>
+  <span role="img" aria-label="Nuni Foxy tersenyum" data-gesture="1" style="position: relative; align-self: center; width: 250px; margin-top: 14px; height: 211px; display: block; background: url(/assets/848e486f015d0bbcd4882e174092e4ac.webp) 0% 0% / 1400% 100% no-repeat; animation: fxWave 5s steps(13, end) 0.4s infinite"></span>
+  <div style="position: relative; flex-grow: 1; display: flex; flex-direction: column; gap: 12px; padding: 18px 22px 30px 22px; justify-content: flex-end">
+    <span style="font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 600; text-align: center; line-height: 1.25">Siapa yang memakai HP ini?</span>
+    <a href="App01b-DaftarOrtu.dc.html" style="background: #6A44E0; color: #FFFFFF; border-radius: 999px; min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Fredoka', sans-serif; font-size: 19px; font-weight: 600; box-shadow: 0 6px 0 #4527A8; flex-shrink: 0; ">Saya orang tua</a>
+    <a href="App04-AnakKode.dc.html" style="background: #FFD84D; color: #2A1B5E; border-radius: 999px; min-height: 58px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Fredoka', sans-serif; font-size: 17px; font-weight: 600; box-shadow: 0 6px 0 #C99A00; flex-shrink: 0; ">Aku anak, punya kode dari Bunda/Ayah</a>
+    <span style="font-size: 13px; font-weight: 400; color: #5E5480; text-align: center; line-height: 1.4">Orang tua mendaftar dulu dan memberi izin, sesuai UU PDP dan PP Tunas.</span>
+    <span style="text-align: center; font-size: 14px; font-weight: 500">Orang tua sudah punya akun? <a href="App01e-MasukOrtu.dc.html" style="font-weight: 600; color: #5B34C9">Masuk</a></span>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

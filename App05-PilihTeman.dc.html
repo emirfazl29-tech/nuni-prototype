@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Kids — Pilih teman</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+
+/* === NUNI motion === */
+@keyframes nFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nBounce{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.06,0.94)}78%{transform:translateY(-22px) scale(0.97,1.04)}88%{transform:translateY(0) scale(1.04,0.96)}}
+@keyframes nPop{0%{opacity:0;transform:translateY(14px) scale(0.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes nGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(217,45,32,0))}50%{filter:drop-shadow(0 0 8px rgba(217,45,32,0.75))}}
+@keyframes nGlowG{0%,100%{filter:drop-shadow(0 0 0 rgba(46,158,91,0))}50%{filter:drop-shadow(0 0 8px rgba(46,158,91,0.7))}}
+@keyframes nGlowY{0%,100%{filter:drop-shadow(0 0 0 rgba(232,164,0,0))}50%{filter:drop-shadow(0 0 8px rgba(232,164,0,0.8))}}
+@keyframes nWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes nTwinkle{0%,100%{opacity:0.25}50%{opacity:1}}
+@keyframes nHeart{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes nSpin{to{transform:rotate(360deg)}}
+@keyframes nShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes nRing{0%{box-shadow:0 0 0 0 rgba(255,176,32,0.6)}100%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+@keyframes nDot{0%{box-shadow:0 0 0 0 rgba(217,45,32,0.6)}100%{box-shadow:0 0 0 8px rgba(217,45,32,0)}}
+@keyframes nBadge{0%{opacity:0;transform:scale(0.3) rotate(-180deg)}70%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes nConfetti{0%{transform:translateY(0);opacity:1}100%{transform:translateY(1250px);opacity:0.2}}
+.nx{}
+img[alt^="Nuni"]{}button[aria-checked="true"] img{}button[role="radio"]{animation: nPop 0.55s ease-out both}button[role="radio"]:nth-child(1){animation-delay:0.10s}button[role="radio"]:nth-child(2){animation-delay:0.22s}button[role="radio"]:nth-child(3){animation-delay:0.34s}button[role="radio"]:nth-child(4){animation-delay:0.46s}a[style*="border-radius: 999px; min-height: 58px"]{}
+@media (prefers-reduced-motion: reduce){*,*::after{animation:none !important}}
+/* === end motion === */
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF8EC; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <div style="padding: 28px 18px 0 18px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #6A44E0">KENALAN DULU · 1 DARI 2</span>
+    <span style="font-family: 'Fredoka', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1">Pilih teman NUNI-mu</span>
+  </div>
+  <div style="margin: 14px 18px 0 18px; background: #6A44E0; border-radius: 28px; padding: 14px 14px 14px 16px; display: flex; gap: 10px; align-items: center; min-height: 150px; box-sizing: border-box; box-shadow: 0 6px 0 #4527A8; flex-shrink: 0">
+    <div style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1; color: #FFFFFF">
+      <span style="font-family: 'Fredoka', sans-serif; font-size: 24px; font-weight: 600; line-height: 1">{{sel.name}}</span>
+      <span style="align-self: flex-start; background: #FFD84D; color: #2A1B5E; border-radius: 10px; padding: 2px 10px; font-size: 12px; font-weight: 600">{{sel.tag}}</span>
+      <span style="font-size: 14px; font-weight: 400; line-height: 1.4; color: #F1ECFF">{{sel.hello}}</span>
+    </div>
+    <img src="{{sel.img}}" alt="{{sel.name}}" style="width: 128px; height: auto; flex-shrink: 0">
+  </div>
+  <div role="radiogroup" aria-label="Pilihan teman NUNI" style="margin: 16px 18px 0 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{mascots}}" as="m" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="{{m.style}}">
+        <img src="{{m.img}}" alt="" style="width: 120px; height: 104px; object-fit: contain">
+        <span style="font-family: Fredoka, sans-serif; font-size: 15px; font-weight: 600; color: #2A1B5E">{{m.short}}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 18px 26px 18px">
+    <span style="font-size: 13px; font-weight: 400; color: #5E5480; text-align: center; line-height: 1.4">Semua teman NUNI sama-sama mendengarkan dan menjagamu. Bisa diganti kapan saja.</span>
+    <a href="App06-TigaLampu.dc.html" style="background: #FFD84D; color: #2A1B5E; border-radius: 999px; min-height: 58px; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', sans-serif; font-size: 19px; font-weight: 600; box-shadow: 0 6px 0 #C99A00">Pilih {{sel.name}}</a>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { pick: 'foxy' }; }
+renderVals() {
+  const list = [
+    { id: 'foxy', short: 'Foxy', name: 'Nuni Foxy', tag: 'Si Penjelajah Cerdik', img: '/assets/d3af7c6f7ff265654e423c5208d7ae0f.png', hello: 'Yuk jelajah internet, aku bantu cek yang aman.' },
+    { id: 'owly', short: 'Owly', name: 'Nuni Owly', tag: 'Si Penjelajah Bijak', img: '/assets/dfcab19e7c487c9612ac01b613f2a304.png', hello: 'Aku suka belajar hal baru bareng kamu.' },
+    { id: 'otter', short: 'Otter', name: 'Nuni Otter', tag: 'Si Pendengar Hangat', img: '/assets/d34e7f7f25bd40aeeda9b50642f9d91b.png', hello: 'Cerita apa saja, aku dengerin pelan-pelan.' },
+    { id: 'bunny', short: 'Bunny', name: 'Nuni Bunny', tag: 'Si Penyemangat', img: '/assets/14d0e4c9bcb9f5c0d299b340071d34c9.png', hello: 'Semangat! Aku temani kamu tiap hari.' }
+  ];
+  const cur = this.state.pick;
+  const mascots = list.map((m) => ({ ...m, checked: cur === m.id ? 'true' : 'false',
+    style: 'border: 3px solid ' + (cur === m.id ? '#6A44E0' : 'transparent') + '; background: ' + (cur === m.id ? '#F1ECFF' : '#FFFFFF') + '; border-radius: 22px; padding: 8px 4px 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font-family: inherit; box-shadow: 0 4px 0 ' + (cur === m.id ? '#C9B8FF' : '#EFE7D6'),
+    pick: () => this.setState({ pick: m.id }) }));
+  return { mascots, sel: list.find((m) => m.id === cur) };
+}
+}
+</script>
+</body>
+</html>

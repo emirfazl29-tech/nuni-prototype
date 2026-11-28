@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>NUNI Kids — Aku butuh bantuan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><script src="/nuni-runtime.js"></script>
+</head>
+<body>
+<template id="nuni-dc">
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2A1B5E;text-decoration:none}a:hover{color:#1A0F40}
+
+/* === NUNI motion === */
+@keyframes nFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nBounce{0%,60%,100%{transform:translateY(0) scale(1,1)}68%{transform:translateY(0) scale(1.06,0.94)}78%{transform:translateY(-22px) scale(0.97,1.04)}88%{transform:translateY(0) scale(1.04,0.96)}}
+@keyframes nPop{0%{opacity:0;transform:translateY(14px) scale(0.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes nGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(217,45,32,0))}50%{filter:drop-shadow(0 0 8px rgba(217,45,32,0.75))}}
+@keyframes nGlowG{0%,100%{filter:drop-shadow(0 0 0 rgba(46,158,91,0))}50%{filter:drop-shadow(0 0 8px rgba(46,158,91,0.7))}}
+@keyframes nGlowY{0%,100%{filter:drop-shadow(0 0 0 rgba(232,164,0,0))}50%{filter:drop-shadow(0 0 8px rgba(232,164,0,0.8))}}
+@keyframes nWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes nTwinkle{0%,100%{opacity:0.25}50%{opacity:1}}
+@keyframes nHeart{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes nSpin{to{transform:rotate(360deg)}}
+@keyframes nShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes nRing{0%{box-shadow:0 0 0 0 rgba(255,176,32,0.6)}100%{box-shadow:0 0 0 12px rgba(255,176,32,0)}}
+@keyframes nDot{0%{box-shadow:0 0 0 0 rgba(217,45,32,0.6)}100%{box-shadow:0 0 0 8px rgba(217,45,32,0)}}
+@keyframes nBadge{0%{opacity:0;transform:scale(0.3) rotate(-180deg)}70%{opacity:1;transform:scale(1.08) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes nConfetti{0%{transform:translateY(0);opacity:1}100%{transform:translateY(1250px);opacity:0.2}}
+.nx{}
+img[alt*="Foxy"]{}a[style*="min-height: 76px"]{animation: nPop 0.55s ease-out both}a[style*="min-height: 76px"]:nth-child(1){animation-delay:0.30s}a[style*="min-height: 76px"]:nth-child(2){animation-delay:0.42s}a[style*="min-height: 76px"]:nth-child(3){animation-delay:0.54s}a[style*="min-height: 76px"]:nth-child(4){animation-delay:0.66s}button[style*="background: #6A44E0"]{}[role="status"]{animation: nPop 0.5s ease-out both}
+@media (prefers-reduced-motion: reduce){*,*::after{animation:none !important}}
+/* === end motion === */
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFF0F4; font-family: 'Nunito', system-ui, sans-serif; color: #2A1B5E; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <header style="padding: 22px 16px 0 16px; display: flex; justify-content: flex-end; flex-shrink: 0">
+    <a href="App10b-BerandaOwly.dc.html" aria-label="Tutup, kembali ke beranda" style="width: 48px; height: 48px; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B34C9" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+  </header>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 24px 12px 24px; text-align: center; flex-shrink: 0">
+    <img src="{{img}}" alt="Nuni Foxy" style="width: 170px; height: auto">
+    <span style="font-family: 'Fredoka', sans-serif; font-size: 27px; font-weight: 600; line-height: 1.1">Kamu nggak sendirian</span>
+    <span style="font-size: 15px; font-weight: 400; color: #4A3F73; line-height: 1.45">Kamu berani minta tolong. Pilih siapa yang mau kamu ajak bicara.</span>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 4px 16px 24px 16px">
+    <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+      <a href="App15a-KabariBunda.dc.html" style="border: none; background: #6A44E0; color: #FFFFFF; border-radius: 24px; min-height: 80px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; box-sizing: border-box; box-shadow: 0 6px 0 #4527A8">
+        <span style="width: 52px; height: 52px; border-radius: 26px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6A44E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M17 8.5a3 3 0 0 1 0 6M19.5 20a5 5 0 0 0-2.5-4.3"></path></svg></span>
+        <span style="display: flex; flex-direction: column"><span style="font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600">Kabari Bunda</span><span style="font-size: 13px; font-weight: 500; color: #E6DCFF">Bunda langsung dapat pesan dari Nuni</span></span>
+      </a>
+    </sc-if>
+    <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="background: #DFF5EA; border: 3px solid #1F7A45; border-radius: 24px; min-height: 80px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; box-sizing: border-box"><svg width="44" height="44" viewBox="0 0 24 24" role="img" aria-label="Terkirim" style="flex-shrink: 0"><circle cx="12" cy="12" r="10.5" fill="#2E9E5B"></circle><path d="m7.5 12.5 3 3 6-6.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+        <span style="display: flex; flex-direction: column"><span style="font-family: Fredoka, sans-serif; font-size: 19px; font-weight: 600; color: #145C33">Bunda sudah dikabari</span><span style="font-size: 13px; font-weight: 500; color: #145C33">Sambil menunggu, <a href="App15b-MenungguBunda.dc.html" style="color: #145C33; text-decoration: underline">tarik napas bareng Foxy</a>.</span></span>
+      </div>
+    </sc-if>
+    <a href="App15f-Laporkan.dc.html" style="background: #FFFFFF; color: #2A1B5E; border-radius: 24px; min-height: 76px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; box-sizing: border-box; box-shadow: 0 5px 0 #F3C9D6"><span style="width: 52px; height: 52px; border-radius: 26px; background: #FFF1CC; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></span>
+      <span style="display: flex; flex-direction: column"><span style="font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Laporkan &amp; kirim bukti</span><span style="font-size: 13px; font-weight: 400; color: #4A3F73">Boleh lampirkan screenshot (tidak wajib)</span></span></a>
+    <span style="margin-top: auto; text-align: center; font-size: 13px; font-weight: 500; color: #5E5480; line-height: 1.4">Kalau kamu dalam bahaya sekarang, cari orang dewasa terdekat: guru, satpam, atau tetangga.</span>
+  </div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sent: false }; }
+renderVals() { const s = this.state.sent; return { sent: s, notSent: !s, send: () => this.setState({ sent: true }), img: s ? '/assets/a554af32a79c76e48e584e40c72074f3.png' : '/assets/a554af32a79c76e48e584e40c72074f3.png' }; }
+}
+</script>
+</body>
+</html>
